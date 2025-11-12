@@ -1,0 +1,21 @@
+grafana
+url: localhost:3000
+user name: admin
+password: admin
+
+
+{{ define "test tem" }}
+      {{ range .Alerts.Firing }}
+        Alert: {{ .Labels.alertname }}
+        Grafana Alert - {{ .StartsAt }}
+      {{ end }}
+    
+{{ end }}
+
+^put the above code into left box of content and name it:test tem
+
+inside the contact point ->choose discord->Optional Discord settings->Message Content(set this to {{template "test tem".}} )
+
+the webhook url:https://discord.com/api/webhooks/1178734575745241158/2otHwF44K3JF0xuWUGdx6Fg3e7wacqCDgn-coOYYirwfHQUt3GLdD4mtqUPBlrYhi6KW
+
+this allow grafana to send alert to discord
